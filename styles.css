@@ -1,0 +1,411 @@
+
+@import url(https://db.onlinewebfonts.com/c/c5bd605b45237a12c99133fa9d7cae49?family=Helvetica+W01+Roman);
+@font-face {
+    font-family: "Helvetica W01 Roman";
+    src: url("https://db.onlinewebfonts.com/t/c5bd605b45237a12c99133fa9d7cae49.eot");
+    src: url("https://db.onlinewebfonts.com/t/c5bd605b45237a12c99133fa9d7cae49.eot?#iefix")format("embedded-opentype"),
+    url("https://db.onlinewebfonts.com/t/c5bd605b45237a12c99133fa9d7cae49.woff2")format("woff2"),
+    url("https://db.onlinewebfonts.com/t/c5bd605b45237a12c99133fa9d7cae49.woff")format("woff"),
+    url("https://db.onlinewebfonts.com/t/c5bd605b45237a12c99133fa9d7cae49.ttf")format("truetype"),
+    url("https://db.onlinewebfonts.com/t/c5bd605b45237a12c99133fa9d7cae49.svg#Helvetica W01 Roman")format("svg");
+}
+/* reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  background-color: #063f1f;
+  min-height: 100vh;
+  width: 100%;
+  font-family: sans-serif;
+}
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;   /* Prevent any horizontal scrolling */
+}
+
+.main-container {
+  width: 100%;          /* Ensure wrapper never exceeds viewport */
+  overflow: hidden;     /* Clip any stray child overflow */
+}
+
+
+/* desktop nav (navbar1) */
+.nav {
+  background: antiquewhite;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  position: relative;
+}
+.logo img {
+  height: 8vh;
+  object-fit: cover;
+}
+
+/* hide hamburger by default */
+.hamburger {
+  display: none;
+  font-size: 1.5rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* desktop nav2 */
+.nav2 {
+  background: rgb(8, 18, 35);
+}
+.nav2 .menu {
+  display: flex;
+  justify-content: center;
+  gap: 5rem;
+  padding: 2rem 0;
+}
+.nav2 .menu a {
+  color: aliceblue;
+  text-decoration: none;
+  font-size: 1.5rem;
+  transition: all 0.3s ease;
+}
+.nav2 .menu a:hover {
+  transform: translateY(-2px);
+  color: green;
+}
+
+/* mobile sidebar (hidden off-screen) */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 250px;
+  height: 100%;
+  background: rgb(7, 18, 39);
+  transform: translateX(-250px);
+  transition: transform 0.3s ease;
+  z-index: 100;
+  padding-top: 3rem;
+}
+.sidebar.open {
+  transform: translateX(0);
+}
+.sidebar .menu {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 0 1rem;
+}
+.sidebar .menu a {
+  color: aliceblue;
+  text-decoration: none;
+  font-size: 1.2rem;
+}
+
+/* responsive at ≤780px */
+@media (max-width: 780px) {
+  /* show hamburger */
+  .hamburger {
+    display: block;
+  }
+  /* hide desktop nav2 */
+  .nav2 {
+    display: none;
+  }
+}
+
+/* banner */
+.banner {
+  width: 100%;
+  text-align: center;
+  background-color: #063f1f;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 40px;
+  color: white;
+  font-family: helvetica-w01-roman, sans-serif;
+}
+.banner h1 {
+  padding: 0 30px 30px;
+  font-size: 100px;
+  color: #e4ea6b;
+  font-weight: normal;
+}
+.banner p {
+  font-size: 21px;
+  padding-bottom: 30px;
+}
+.banner button {
+  padding: 20px 30px;
+  border-radius: 10px;
+  background-color: #e4ea6b;
+  color: #063f1f;
+  font-size: 16px;
+  margin-bottom: 30px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.banner button:hover{
+    background-color: transparent;
+    color: #ddd;
+
+}
+
+/* responsive video-banner */
+.video-banner {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+ 
+}
+.video-banner video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  height: 100%;
+  min-width: 100%;
+  transform: translate(-50%, -50%);
+  object-fit: cover;
+}
+@media only screen and (max-width: 650px ){
+    .banner h1{
+        font-size: 3.6rem;
+    }
+     .video-banner video{
+        width: 10vw;
+     }
+}
+/* mission */
+.mission{
+  width: 100%;
+  text-align: center;
+  background-color: #063f1f;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 50px;
+   color: #e4ea6b;
+  font-family: helvetica-w01-roman, sans-serif;
+}
+.mission h2 {
+  padding: 0 30px 30px;
+  font-size: 50px;
+ 
+  font-weight: normal;
+}
+
+.mission button {
+  padding: 20px 30px;
+  border-radius: 10px;
+  background-color: #e4ea6b;
+  color: #063f1f;
+  font-size: 16px;
+  margin: 30px 0px;
+  cursor: pointer;
+}
+
+
+
+/* solutions */
+#solutions {
+  background-color: #e1e1e1;
+  padding: 100px 20px 60px;
+}
+
+#solutions h2 {
+  text-align: center;
+  color: #063f1f;
+  font-size: 50px;
+  font-weight: 500;
+  margin-bottom: 40px;
+}
+
+.solutions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.card {
+  
+  color: #063f1f;
+  text-align: center;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.card h3 {
+  font-weight: 400;
+  margin: 20px 0;
+  font-size: 1.4rem;
+}
+
+.card img {
+  width: 80px;
+  height: auto;
+}
+
+.card p {
+  font-size: 1rem;
+  line-height: 1.5;
+  margin-top: 15px;
+}
+
+/* Optional “Discover More” button at bottom */
+#solutions button {
+  display: block;
+  background: #063f1f;
+  color: #e4ea6b;
+  text-decoration: none;
+  padding: 25px 24px;
+  border-radius: 16px;
+  font-size: 1rem;
+  margin: 40px auto 0;
+  width: max-content;
+  cursor: pointer;
+  
+}
+
+@media (max-width: 600px) {
+  #solutions h2 {
+    font-size: 36px;
+    padding: 60px 10px 30px;
+  }
+  .solutions-grid {
+    gap: 20px;
+  }
+  .card {
+    padding: 15px;
+  }
+}
+
+#solutions h1{ 
+    margin-top: 65px;
+    font-family: "Helvetica W01 Roman";
+    text-align: start;
+    color: #063f1f;
+    font-size: 72px;
+    font-weight: 500;
+    margin-bottom: 40px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+  margin-bottom: 40px;
+}
+.block p{
+    font-size: 16px;
+}
+.block h4{
+    font-size: 18px;
+}
+/* footer */
+
+.site-footer {
+  background-color: #fff;
+  color: #063f1f;
+  font-family: sans-serif;
+  padding: 40px 20px;
+  border-top: 1px solid #ddd;
+  padding-bottom: 120px;
+}
+
+.footer-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-bottom: 60px;
+}
+
+.footer-info {
+  flex: 1 1 300px;
+  max-width: 400px;
+  padding: 40px;
+}
+
+.footer-info h2 {
+    display: inline-block;
+   white-space: nowrap;
+    color: #008080;
+    font-weight: 500;
+  font-size: 38px;
+  margin-bottom: 10px;
+  padding-bottom: 20px;
+}
+
+.footer-info .contact {
+  margin-bottom: 50px;
+  font-size: 1rem;
+}
+
+.footer-info .contact a {
+  color: #063f1f;
+  text-decoration: none;
+}
+
+.footer-info address {
+
+  font-style: normal;
+  line-height: 1.5;
+  margin-bottom: 40px;
+}
+
+.footer-info .social-icons a {
+  display: inline-block;
+  margin-right: 15px;
+}
+
+.footer-info .social-icons img {
+  width: 24px;
+  height: 24px;
+}
+
+.footer-image {
+  flex: 1 1 300px;
+  text-align: right;
+  max-width: 400px;
+}
+
+.footer-image img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.footer-image .copyright {
+  font-size: 0.9rem;
+  color: #555;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .footer-container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .footer-image {
+    margin-top: 30px;
+  }
+  .footer-info, .footer-image {
+    max-width: none;
+  }
+}
